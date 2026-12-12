@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#301811">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbf59' d='m16 0 4 11h12l-10 7 4 12-10-7-10 7 4-12L0 11h12Z'/%3E%3C/svg%3E">
+  <title>Налёт на поезд — интерактивный вестерн</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <canvas id="screen" aria-label="Трёхмерная сцена погони за паровозом на Диком Западе"></canvas>
+    <div id="fade"></div>
+    <div id="vignette"></div>
+    <header>
+      <h1><img src="/title.svg" alt="Налёт на поезд" draggable="false"></h1>
+      <div class="tools">
+        <button id="sound" aria-label="Включить звук" title="Включить звук" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button id="fullscreen" aria-label="Во весь экран" title="Во весь экран">
+          <svg viewBox="0 0 24 24"><path class="off" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path class="on" d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></svg>
+        </button>
+      </div>
+    </header>
+    <footer>
+      <div class="timeline">
+        <input type="range" min="0" max="54" step=".01" value="0" aria-label="Позиция в фильме">
+        <time><span>00:00</span><em>/</em>00:54</time>
+      </div>
+      <div class="controls">
+        <div class="playback">
+          <button id="play">
+            <svg viewBox="0 0 24 24" class="solid"><path class="off" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/><path class="on" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            <span>Старт</span>
+          </button>
+          <button id="reset" title="Сначала" aria-label="Сначала">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.4 7M4 4v6h6"/></svg>
+            <span>Сначала</span>
+          </button>
+        </div>
+        <div class="mode" role="group" aria-label="Камера">
+          <button id="cine" aria-label="Кинематографическая камера" title="Кинематографическая камера" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="13.5" height="12" rx="2"/><path d="m15.5 10 6-3v10l-6-3"/></svg>
+            <span>Кино</span>
+          </button>
+          <button id="free" aria-pressed="false" aria-label="Свободная камера" title="Свободная камера">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5 21 7.5v9l-9 5-9-5v-9Zm0 10 9-5m-9 5-9-5m9 5v9"/></svg>
+            <span>Свободная</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <div id="tip" role="status"></div>
+    <section hidden id="error" role="alert">
+      <h2>Не удалось открыть 3D-сцену</h2>
+      <p>Для просмотра нужен WebGL 2. Включите аппаратное ускорение в настройках браузера или попробуйте другой браузер.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 100" fill="#fff0ca">
+  <defs>
+    <path id="h" d="M0 0H19V7H16V23L20 26L24 23V7H21V0H40V7H36V55H40V62H21V55H24V36L20 33L16 36V55H19V62H0V55H4V7H0Z"/>
+    <path id="a" fill-rule="evenodd" d="M0 62V55H4L11 7H8V0H34V7H31L38 55H42V62H21V55H25L24 45H15L14 55H18V62ZM16 37H23L20 10Z"/>
+    <path id="e" d="M0 0H33V19H25L22 8H16V26H20L22 22H26V39H22L20 35H16V54H23L26 42H34V62H0V55H4V7H0Z"/>
+    <filter id="wear" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="23"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .91  0 0 0 0 .75  5 0 0 0 -0.68"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g transform="translate(0 11)" filter="url(#wear)">
+    <use href="#h"/><use href="#a" x="42"/>
+    <path transform="translate(86)" d="M0 62V51H3L7 45V7H4V0H40V7H36V55H40V62H20V55H24V8H17V49L10 62Z"/>
+    <use href="#e" x="130"/>
+    <path d="M134 -10H144V-3H134ZM150 -10H160V-3H150Z"/>
+    <path transform="translate(167)" d="M0 0H40V21H33L30 8H26V55H30V62H10V55H14V8H10L7 21H0Z"/>
+    <use href="#h" x="226"/><use href="#a" x="268"/>
+    <g transform="translate(42.8) scale(.87 1)">
+    <path transform="translate(329)" d="M0 0H40V7H36V55H40V62H21V55H24V8H16V55H19V62H0V55H4V7H0Z"/>
+    <path transform="translate(373)" fill-rule="evenodd" d="M8 0H29L37 7V55L29 62H8L0 55V7ZM15 8L13 11V51L15 54H22L24 51V11L22 8Z"/>
+    <use href="#e" x="414"/>
+    <path transform="translate(451)" d="M0 0H27L35 7V25L30 30L36 36V55L28 62H7L0 55V43H12V51L15 54H20L23 51V38L19 34H10V26H19L22 23V10L19 7H12L10 19H0Z"/>
+    <path transform="translate(490)" fill-rule="evenodd" d="M0 55H4L10 7H6V0H40V7H36V55H42V68H32V62H10V68H0ZM14 55H24V8H19Z"/>
+    </g>
+  </g>
+  <path d="M252 79L255 86L263 86L257 91L259 99L252 94L245 99L247 91L241 86L249 86Z"/>
+  <path d="M22 89L231 87.6L235 89L231 90.4ZM482 89L273 87.6L269 89L273 90.4ZM4 89L10 86L16 89L10 92ZM488 89L494 86L500 89L494 92Z"/>
+</svg>

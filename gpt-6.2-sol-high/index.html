@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191712" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="description" content="Налёт на поезд — интерактивный вестерн в реальном времени." />
+    <title>Налёт на поезд — Пыль и сталь</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <svg class="brand-mark" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M5 23h30M13 21a7 7 0 0 1 14 0M10 28h20M14 32h12M20 8v3M10.5 12l2 2M29.5 12l-2 2"/></svg>
+          <div><span class="brand-name">ПЫЛЬ И СТАЛЬ</span><span class="brand-caption">АТЕЛЬЕ КОРОТКОГО МЕТРА</span></div>
+        </div>
+        <div class="mast-meta"><span>ИНТЕРАКТИВНЫЙ ВЕСТЕРН</span><span class="issue">ФИЛЬМ № 01</span></div>
+      </header>
+      <main>
+        <section class="screen" id="screen" aria-label="Трёхмерная сцена «Налёт на поезд»">
+          <div id="viewport" class="viewport"></div>
+          <div class="screen-grade" aria-hidden="true"></div>
+          <div id="fade" class="fade" aria-hidden="true"></div>
+          <div class="hud">
+            <div class="slate"><span id="beat-no">01</span><span class="slate-rule"></span><span id="beat-name">МАРЕВО</span></div>
+            <div class="live-state"><span id="state-dot"></span><span id="state-label">ОЖИДАНИЕ</span></div>
+          </div>
+          <div class="title-card" id="title-card">
+            <p class="eyebrow"><span></span> КОРОТКОМЕТРАЖНЫЙ ВЕСТЕРН</p>
+            <h1>НАЛЁТ НА<br /><em>ПОЕЗД</em></h1>
+            <p class="tagline">На закате рельсы ведут только в одну сторону.</p>
+          </div>
+          <div class="location"><span class="location-cross" aria-hidden="true">✦</span><div>ПЫЛЬНЫЙ ПЕРЕВАЛ<small>ТЕРРИТОРИЯ АРИЗОНА · 1893</small></div></div>
+          <div id="orbit-hint" class="orbit-hint" hidden>Перетащите для обзора · Масштаб жестом или колесом</div>
+          <div id="fallback" class="fallback" role="status" hidden><strong>Сцена недоступна</strong><p id="fallback-text">Не удалось запустить WebGL 2. Проверьте, включено ли аппаратное ускорение, или откройте страницу в другом браузере.</p></div>
+        </section>
+        <section class="console" aria-label="Управление фильмом">
+          <div class="timeline">
+            <div class="timeline-meta"><span>МОНТАЖНАЯ ЛЕНТА</span><output id="time" for="scrub">00:00</output><span class="time-total">/ 00:52</span></div>
+            <div class="timeline-content">
+              <div class="segments" aria-hidden="true"><div class="segment"><i></i></div><div class="segment"><i></i></div><div class="segment"><i></i></div><div class="segment"><i></i></div></div>
+              <input id="scrub" type="range" min="0" max="52" step="0.05" value="0" aria-label="Позиция фильма" aria-valuetext="0 секунд" />
+              <div class="chapters" aria-label="Главы фильма">
+                <button type="button" class="chapter current" data-time="0"><span>01</span> Марево</button>
+                <button type="button" class="chapter" data-time="12"><span>02</span> Погоня</button>
+                <button type="button" class="chapter" data-time="25"><span>03</span> Налёт</button>
+                <button type="button" class="chapter" data-time="40"><span>04</span> Каньон</button>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="transport" role="group" aria-label="Воспроизведение">
+              <button type="button" id="play" class="button primary"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.8 16 10 6 16.2z"/></svg>Старт</button>
+              <button type="button" id="pause" class="button ghost" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>Пауза</button>
+              <button type="button" id="restart" class="button ghost"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 1 1.7 4.2M4 10V4m0 6h6"/></svg>Сначала</button>
+            </div>
+            <div class="settings">
+              <span class="camera-caption">КАМЕРА</span>
+              <div class="camera" role="group" aria-label="Камера">
+                <button type="button" id="cinema" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="1"/><path d="M7 5v10m6-10v10M3 10h4m6 0h4"/></svg>Кино</button>
+                <button type="button" id="free" aria-pressed="false">Свободная</button>
+              </div>
+              <button type="button" id="sound" class="button sound" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z"/><path id="sound-icon" d="m13 8 4 4m0-4-4 4"/></svg><span>Звук</span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot"><div><kbd>ПРОБЕЛ</kbd> старт / пауза <span class="key-sep">·</span> <kbd>R</kbd> сначала</div><div class="credit"><span></span> 3D И ЗВУК В РЕАЛЬНОМ ВРЕМЕНИ</div></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

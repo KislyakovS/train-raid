@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171715" />
+    <title>Налёт на поезд — Dustframe Cinema</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e4ad55'/%3E%3Cpath d='M4 23 14 8l5 8 3-4 7 11Z' fill='%23252420'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="./" aria-label="Dustframe Cinema"
+          ><svg class="logo" viewBox="0 0 44 42" fill="none">
+            <path
+              d="M3 32 17 9l8 13 5-9 12 19H3Z"
+              stroke="currentColor"
+              stroke-width="2.3"
+            />
+            <path
+              d="m9 31 8-13 9 14m-5-7 5-2m4-3 7 12M4 37h37"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="29" cy="7" r="3" fill="currentColor" /></svg
+          ><span>DUSTFRAME<small>INTERACTIVE CINEMA</small></span></a
+        ><span class="brand-rule"></span
+        ><span class="header-caption">КИНОТЕАТР В БРАУЗЕРЕ</span
+        ><button id="sound" class="sound" aria-pressed="false">
+          <i data-icon="soundOff"></i><span>Звук выкл.</span
+          ><b class="switch"></b>
+        </button>
+      </header>
+      <main>
+        <section class="theater" aria-label="Интерактивная 3D-сцена">
+          <div id="screen">
+            <canvas
+              id="scene"
+              aria-label="Паровоз в красном каньоне на закате"
+            ></canvas>
+            <div class="shade"></div>
+            <div class="grain"></div>
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+            <div class="screen-top">
+              <span class="film-tag"><b></b>ФИЛЬМ № 001</span
+              ><span class="live"><em></em> REALTIME 3D</span>
+            </div>
+            <div class="poster">
+              <div class="eyebrow"><span></span>ИНТЕРАКТИВНЫЙ ВЕСТЕРН</div>
+              <h1>НАЛЁТ<br />НА ПОЕЗД</h1>
+              <p>Дикий Запад. Последний перегон.</p>
+            </div>
+            <div class="scene-foot">
+              <span class="film-spec">DUSTFRAME ORIGINAL <b>/</b> 35 MM</span
+              ><span class="act-tag" id="act-tag"
+                >I &nbsp;/&nbsp; ПРИБЛИЖЕНИЕ</span
+              >
+            </div>
+            <div id="fallback" hidden>
+              <strong>WebGL недоступен</strong>
+              <p>
+                Включите аппаратное ускорение в браузере или откройте фильм в
+                браузере с поддержкой WebGL 2.
+              </p>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="transport">
+              <button id="start" class="start">
+                <i data-icon="play"></i>Старт</button
+              ><button id="pause"><i data-icon="pause"></i>Пауза</button
+              ><button id="restart"><i data-icon="restart"></i>Сначала</button>
+            </div>
+            <div class="camera">
+              <span class="micro">КАМЕРА</span>
+              <div class="seg">
+                <button id="cinema" aria-pressed="true">
+                  <i data-icon="camera"></i>Кино</button
+                ><button id="free" aria-pressed="false">
+                  <i data-icon="orbit"></i>Свободная
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="timeline" aria-label="Главы и шкала времени">
+          <div class="timeline-head">
+            <h2><i data-icon="film"></i>Монтажная лента</h2>
+            <span class="counter"
+              ><strong id="time">00:00</strong><b>/</b>00:52</span
+            >
+          </div>
+          <div class="scrub">
+            <div class="ruler"></div>
+            <input
+              id="seek"
+              type="range"
+              value="0"
+              min="0"
+              max="51.99"
+              step="0.01"
+              aria-label="Время фильма"
+            />
+          </div>
+          <div class="chapters" id="chapters"></div>
+        </section>
+      </main>
+      <footer>
+        <span
+          ><b class="online"></b
+          ><span id="status" role="status">Готов к показу</span></span
+        ><span class="keyhelp"
+          ><kbd>ПРОБЕЛ</kbd> Старт / пауза <b>·</b> <kbd>R</kbd> Сначала</span
+        ><span class="edition">DF—001 <b>✦</b> FRONTIER SERIES</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
